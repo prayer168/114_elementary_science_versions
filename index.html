@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>114 國小自然各版本架構</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --ink:#1f2937; --muted:#64748b;
+      --line:#dbe3ef; --primary:#2563eb; --primary-soft:#dbeafe;
+      --green:#16a34a; --amber:#d97706; --shadow:0 12px 30px rgba(15,23,42,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(180deg,#eef6ff 0%,var(--bg) 45%,#fff 100%);color:var(--ink);line-height:1.65}
+    header{padding:48px 20px 24px;text-align:center}
+    .eyebrow{display:inline-flex;gap:.5rem;align-items:center;padding:6px 12px;border-radius:999px;background:var(--primary-soft);color:#1d4ed8;font-weight:700;font-size:.9rem}
+    h1{font-size:clamp(2rem,5vw,4rem);line-height:1.15;margin:18px 0 10px;letter-spacing:.04em}
+    .lead{max-width:900px;margin:0 auto;color:var(--muted);font-size:clamp(1rem,2vw,1.2rem)}
+    .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto 56px}
+    .toolbar{position:sticky;top:0;z-index:5;background:rgba(246,248,251,.86);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:22px 0;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+    .search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:16px;font-size:1rem;outline:none;background:#fff}.search:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:700;color:#334155}.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .section-title{display:flex;align-items:center;gap:12px;margin:34px 0 16px}.section-title h2{margin:0;font-size:clamp(1.5rem,3vw,2.2rem)}.badge{background:#ecfdf5;color:#047857;padding:5px 10px;border-radius:999px;font-weight:800;font-size:.9rem}
+    .grade{margin:0 0 26px}.grade-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:20px 0 10px}.grade h3{font-size:1.45rem;margin:0}.hint{color:var(--muted);font-size:.95rem}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.publisher{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}.publisher h4{margin:0;padding:14px 18px;background:#0f172a;color:#fff;font-size:1.15rem;letter-spacing:.08em}.publisher:nth-child(2) h4{background:#166534}.publisher:nth-child(3) h4{background:#92400e}
+    .unit{padding:16px 18px;border-top:1px solid var(--line)}.unit:first-of-type{border-top:none}.unit-title{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem;margin-bottom:8px}.dot{width:9px;height:9px;border-radius:50%;background:var(--primary);display:inline-block;flex:0 0 auto}.publisher:nth-child(2) .dot{background:var(--green)}.publisher:nth-child(3) .dot{background:var(--amber)}
+    ul{list-style:none;margin:0;padding:0}li{padding:2px 0;color:#334155}.no-result{display:none;background:#fff7ed;border:1px solid #fed7aa;border-radius:18px;padding:18px;color:#9a3412;font-weight:700;text-align:center}
+    footer{margin-top:38px;padding:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;text-align:center}
+    mark{background:#fef08a;border-radius:4px;padding:0 2px}
+    @media (max-width:880px){.toolbar{grid-template-columns:1fr}.chips{justify-content:flex-start}.grid{grid-template-columns:1fr}.publisher h4{position:sticky;top:92px;z-index:2}.grade-head{align-items:flex-start;flex-direction:column}.wrap{width:min(100% - 20px,1180px)}header{padding-top:30px}}
+    @media print{.toolbar{display:none}body{background:#fff}.publisher{box-shadow:none;break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}header{padding:16px}.wrap{width:100%}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">📘 114 學年度｜國小自然課程架構</div>
+  <h1>國小自然各版本架構</h1>
+  <p class="lead">整理翰林、康軒、南一三個版本，依中年級與高年級、上下學期呈現。適合做課程銜接、教案規劃、跨版本主題比對與 GitHub Pages 部署。</p>
+</header>
+<main class="wrap">
+  <div class="toolbar" aria-label="篩選工具列">
+    <input id="search" class="search" type="search" placeholder="搜尋主題、單元或關鍵字，例如：昆蟲、電路、水溶液、天氣、連通管……" />
+    <div class="chips" role="group" aria-label="年級篩選">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="中年級">中年級</button>
+      <button class="chip" data-filter="高年級">高年級</button>
+    </div>
+  </div>
+  <div id="content"></div>
+  <div id="noResult" class="no-result">找不到符合的課程內容，請換一個關鍵字試試。</div>
+  <footer>資料來源：114 國小自然各版本架構 PDF。網頁為單檔 HTML，適合直接放入 GitHub Pages 的 <strong>index.html</strong> 使用。</footer>
+</main>
+<script id="course-data" type="application/json">{"中年級": {"三上": {"翰林": [{"u": "一、植物大發現", "l": ["1-1 觀察植物", "1-2 植物的莖", "1-3 植物的葉與根", "1-4 植物的繁衍與資源永續"]}, {"u": "二、奇妙的溶解", "l": ["2-1 分辨物質的方法", "2-2 物質在水中溶解了", "2-3 溶解的應用"]}, {"u": "三、空氣和風", "l": ["3-1 風力與風向", "3-2 奇妙的空氣", "3-3 空氣、風與生活"]}, {"u": "四、磁鐵好好玩", "l": ["4-1 磁鐵的磁力", "4-2 磁鐵的祕密", "4-3 磁鐵在生活中的應用"]}], "康軒": [{"u": "一、多采多姿的植物", "l": ["1-1 植物是什麼", "1-2 植物如何獲取陽光和水", "1-3 花、果實和種子有什麼功能"]}, {"u": "二、生活中的力", "l": ["2-1 力的現象有哪些", "2-2 磁力有什麼特性", "2-3 還有什麼不一樣的力"]}, {"u": "三、奇妙的空氣", "l": ["3-1 空氣在哪裡", "3-2 空氣還有什麼特性", "3-3 乾淨空氣重要嗎"]}, {"u": "四、廚房裡的科學", "l": ["4-1 如何辨認廚房中的材料", "4-2 怎麼辨認水溶液的酸鹼", "4-3 如何利用材料特性辨識材料"]}], "南一": [{"u": "一、認識植物", "l": ["1-1 植物與環境", "1-2 植物的身體", "1-3 植物與生活"]}, {"u": "二、空氣和水", "l": ["2-1 空氣和水的特性", "2-2 空氣和水的壓縮與傳動", "2-3 流動的空氣"]}, {"u": "三、認識動物", "l": ["3-1 動物的身體", "3-2 動物的運動", "3-3 動物與生活"]}, {"u": "四、磁鐵", "l": ["4-1 磁力的探討", "4-2 磁鐵的特性", "4-3 磁鐵與生活"]}]}, "三下": {"翰林": [{"u": "一、快樂小農夫", "l": ["1-1 菜園大發現", "1-2 種植前的準備", "1-3 小農夫日記"]}, {"u": "二、千變萬化的水", "l": ["2-1 毛細現象", "2-2 水的三態變化", "2-3 水在生活中的應用"]}, {"u": "三、天氣停看聽", "l": ["3-1 觀測天氣", "3-2 氣象預報", "3-3 季節與生活"]}, {"u": "四、動物王國", "l": ["4-1 動物的身體構造與功能", "4-2 動物的生存", "4-3 愛護動物"]}], "康軒": [{"u": "一、田園樂", "l": ["1-1 蔬菜是從哪裡來的", "1-2 哪些因素會影響蔬菜生長", "1-3 蔬菜生長會經歷哪些變化"]}, {"u": "二、溫度變化對物質的影響", "l": ["2-1 什麼因素會影響物質變化", "2-2 溫度改變對水有哪些變化", "2-3 溫度改變對其他物質有什麼影響"]}, {"u": "三、我是動物解說員", "l": ["3-1 動物身體構造和功能有關嗎", "3-2 動物身體構造和適應環境有關嗎", "3-3 動物有什麼生存法寶"]}, {"u": "四、天氣變變變", "l": ["4-1 天氣對生活有何影響", "4-2 如何觀測天氣", "4-3 如何應用氣象資訊"]}], "南一": [{"u": "一、種菜好好玩", "l": ["1-1 菜園裡的菜", "1-2 照顧蔬菜", "1-3 蔬菜長大了"]}, {"u": "二、溫度與物質變化的關係", "l": ["2-1 物質變化的現象", "2-2 溫度改變對水的影響", "2-3 溫度改變對物質的影響"]}, {"u": "三、天氣特派員", "l": ["3-1 認識天氣狀態", "3-2 觀測天氣", "3-3 天氣與生活"]}, {"u": "四、廚房中的科學", "l": ["4-1 認識廚房裡的材料", "4-2 物質能溶解的量", "4-3 菜汁變色了"]}]}, "四上": {"翰林": [{"u": "一、閃亮的天空", "l": ["1-1 一天的天空", "1-2 月亮的位置", "1-3 月相的變化"]}, {"u": "二、水域環境", "l": ["2-1 認識水域環境", "2-2 水生植物", "2-3 水生動物", "2-4 珍惜水域環境"]}, {"u": "三、物質變變變", "l": ["3-1 影響物質變化的因素", "3-2 溫度對物質的影響", "3-3 酸與鹼對物質的影響"]}, {"u": "四、聲光世界真有趣", "l": ["4-1 聲音的產生與傳播", "4-2 光的直進與反射", "4-3 聲音和光的應用"]}], "康軒": [{"u": "一、地表的靜與動", "l": ["1-1 地表物質有什麼", "1-2 地表環境會變動嗎", "1-3 怎樣做好地震防災"]}, {"u": "二、水生生物與環境", "l": ["2-1 生物生存的環境都相同嗎", "2-2 水生生物如何適應環境", "2-3 如何愛護環境"]}, {"u": "三、有趣的聲光現象", "l": ["3-1 聲音如何產生和傳播", "3-2 光有什麼特性", "3-3 如何應用聲與光"]}, {"u": "四、好玩的電路", "l": ["4-1 如何讓燈泡發亮", "4-2 電路有哪些連接方式", "4-3 用電觀念知多少"]}], "南一": [{"u": "一、地球的夥伴----日月星辰", "l": ["1-1 太陽、月亮與星星", "1-2 多變的月亮", "1-3 月相變化與生活"]}, {"u": "二、水中世界", "l": ["2-1 水生生物的生長環境", "2-2 水生生物的外形與構造", "2-3 愛護水域環境"]}, {"u": "三、光和能源", "l": ["3-1 光的行進方向", "3-2 能量和能源轉換", "3-3 節能減碳"]}, {"u": "四、電路好好玩", "l": ["4-1 讓燈泡亮的方式", "4-2 電路的串聯和並聯", "4-3 生活中的電"]}]}, "四下": {"翰林": [{"u": "一、生活中的力", "l": ["1-1 力的作用", "1-2 力的比較與表示", "1-3 力的傳送"]}, {"u": "二、水的奇妙現象", "l": ["2-1 連通管", "2-2 虹吸現象", "2-3 引水裝置"]}, {"u": "三、變動的大地", "l": ["3-1 我們的大地", "3-2 地表的變化", "3-3 大地的災害"]}, {"u": "四、能源與電路", "l": ["4-1 生活中的能源", "4-2 燈泡亮了", "4-3 串聯和並聯", "4-4 節約能源"]}], "康軒": [{"u": "一、白天和夜晚的天空", "l": ["1-1 日夜景象有什麼不同", "1-2 一天中太陽的位置會改變嗎", "1-3 月亮每天都在變嗎"]}, {"u": "二、水的移動", "l": ["2-1 毛細現象有什麼特性", "2-2 虹吸現象有什麼特性", "2-3 連通管原理有什麼特性"]}, {"u": "三、昆蟲大解密", "l": ["3-1 昆蟲在哪裡", "3-2 昆蟲如何成長變化", "3-3 昆蟲重要嗎"]}, {"u": "四、自然資源與利用", "l": ["4-1 能量重要嗎", "4-2 如何運用自然資源", "4-3 開發自然資源會有什麼影響"]}], "南一": [{"u": "一、生活中有趣的力", "l": ["1-1 生活中的各種力", "1-2 力的表示方法", "1-3 浮力"]}, {"u": "二、昆蟲家族", "l": ["2-1 認識昆蟲", "2-2 昆蟲的一生", "2-3 昆蟲與生活"]}, {"u": "三、水的移動", "l": ["3-1 水怎麼移動", "3-2 認識連通管原理的特性", "3-3 認識虹吸現象的特性"]}, {"u": "四、了解臺灣的環境", "l": ["4-1 認識地表環境", "4-2 變動的地表環境", "4-3 地震與防災"]}]}}, "高年級": {"五上": {"翰林": [{"u": "一、太陽的祕密", "l": ["1-1 太陽與生活", "1-2 太陽的位置變化", "1-3 光的折射"]}, {"u": "二、千變萬化的植物", "l": ["2-1 不同環境的植物", "2-2 植物存活的本事", "2-3 植物繁衍大顯身手", "2-4 植物的特徵與分類"]}, {"u": "三、神奇的水溶液", "l": ["3-1 水溶液中的物質", "3-2 水溶液的酸鹼性", "3-3 水溶液的導電性"]}, {"u": "四、力與運動", "l": ["4-1 地球引力", "4-2 力的測量", "4-3 摩擦力"]}], "康軒": [{"u": "一、動物世界", "l": ["1-1 動物如何求生存", "1-2 動物具有社會行為嗎", "1-3 動物如何延續生命"]}, {"u": "二、探索聲光世界", "l": ["2-1 樂音與噪音有什麼不同", "2-2 樂器如何發出不同的聲音", "2-3 光有什麼特性與現象"]}, {"u": "三、神祕的天空", "l": ["4-1 太陽的位置和四季有關嗎", "4-2 太陽系有哪些成員", "4-3 四季的星空有什麼不一樣"]}, {"u": "四、燃燒與生鏽", "l": ["3-1 空氣與燃燒有什麼關係", "3-2 燃燒的條件與如何滅火", "3-3 為何會生鏽與如何防鏽"]}], "南一": [{"u": "一、太陽與光", "l": ["1-1 太陽在天空中的位置變化", "1-2 認識光的現象"]}, {"u": "二、植物世界", "l": ["2-1 植物根莖葉的功能", "2-2 植物的繁殖", "2-3 植物與人類生活"]}, {"u": "三、水溶液", "l": ["3-1 溶解現象", "3-2 水溶液的酸鹼性", "3-3 水溶液的導電性"]}, {"u": "四、力與運動", "l": ["4-1 力的測量", "4-2 摩擦力", "4-3 運動狀態的快慢"]}]}, "五下": {"翰林": [{"u": "一、探索星空的奧祕", "l": ["1-1 星空神話", "1-2 一起觀星星", "1-3 夜裡辨認方位"]}, {"u": "二、空氣與燃燒", "l": ["2-1 氧氣與燃燒", "2-2 二氧化碳與滅火", "2-3 燃燒與滅火"]}, {"u": "三、防止生鏽與保存食物", "l": ["3-1 生鏽知多少", "3-2 生活中的食物保存"]}, {"u": "四、揭祕動物的世界", "l": ["4-1 校園動物偵查員", "4-2 動物的生存之道", "4-3 動物的生命延續", "4-4 動物與人類生活"]}], "康軒": [{"u": "一、力與運動", "l": ["1-1 力有哪些種類", "1-2 如何知道力的大小", "1-3 如何保持力的平衡"]}, {"u": "二、大地的奧祕", "l": ["2-1 地層裡有什麼", "2-2 大地如何變動", "2-3 大地變動有什麼影響"]}, {"u": "三、植物世界面面觀", "l": ["3-1 植物如何獲取養分", "3-2 植物有哪些繁殖方式", "3-3 植物有哪些妙招"]}, {"u": "四、熱的作用與傳播", "l": ["4-1 溫度改變對物質的體積有何影響", "4-2 熱是如何傳播", "4-3 如何保溫與散熱"]}], "南一": [{"u": "一、星星的世界", "l": ["1-1 認識星空", "1-2 觀測星空", "1-3 星星的移動"]}, {"u": "二、認識空氣", "l": ["2-1 空氣與燃燒的關係", "2-2 氧氣和二氧化碳的特性", "2-3 空氣與生鏽的關係"]}, {"u": "三、動物的生活", "l": ["3-1 動物的身體構造和運動", "3-2 動物求生存的方式", "3-3 動物延續生命的方式"]}, {"u": "四、聲音與樂器", "l": ["4-1 認識聲音三要素", "4-2 製作簡易樂器", "4-3 噪音與防治"]}]}, "六上": {"翰林": [{"u": "一、熱的影響與傳播", "l": ["1-1 物質的變化與組成", "1-2 熱的傳播", "1-3 保溫與散熱"]}, {"u": "二、多變的天氣", "l": ["2-1 水與天氣的關係", "2-2 天氣圖與天氣變化", "2-3 颱風與防災"]}, {"u": "三、發現大地的奧祕", "l": ["3-1 大地的變動與影響", "3-2 岩石、礦物與土壤", "3-3 防災與地景保育"]}, {"u": "四、電磁與生活", "l": ["4-1 地球是個大磁鐵", "4-2 認識電磁鐵", "4-3 生活中電磁鐵的應用"]}], "康軒": [{"u": "一、探索天氣的變化", "l": ["1-1 什麼是天氣變化的主角", "1-2 如何預測天氣變化", "1-3 氣候正在改變嗎"]}, {"u": "二、水溶液", "l": ["2-1 物質溶解後消失了嗎", "2-2 水溶液可以導電嗎", "2-3 水溶液的酸鹼性可以改變嗎"]}, {"u": "三、動物大解密", "l": ["3-1 動物如何運動", "3-2 動物如何呼吸", "3-3 動物與我們生活有關嗎"]}, {"u": "四、電磁作用", "l": ["4-1 指北針為何能辨認方位", "4-2 電磁鐵是什麼", "4-3 電磁作用對生活有什麼影響"]}], "南一": [{"u": "一、多樣的天氣變化", "l": ["1-1 大氣中的水", "1-2 天氣圖與天氣變化", "1-3 認識颱風"]}, {"u": "二、熱對物質的影響", "l": ["2-1 物質受熱的變化", "2-2 熱的傳播方式", "2-3 保溫與散熱"]}, {"u": "三、變動的大地", "l": ["3-1 流水的作用", "3-2 岩石與礦物", "3-3 土壤與化石"]}, {"u": "四、奇妙的電磁世界", "l": ["4-1 指北針與地磁", "4-2 神奇的電磁鐵", "4-3 認識電磁波"]}]}, "六下": {"翰林": [{"u": "一、簡單機械", "l": ["1-1 槓桿", "1-2 輪軸", "1-3 滑輪", "1-4 齒輪與鏈條"]}, {"u": "二、生活中的聲音", "l": ["2-1 有聲的世界", "2-2 聲音的性質", "2-3 製作簡易樂器"]}, {"u": "三、寰宇永續護地球", "l": ["3-1 生物與環境", "3-2 人類活動對生態的影響", "3-3 資源開發與永續經營"]}], "康軒": [{"u": "一、簡單機械", "l": ["1-1 如何應用槓桿原理", "1-2 輪軸與滑輪如何便利生活", "1-3 還有哪些傳送動力的機械"]}, {"u": "二、能量與生活", "l": ["2-1 能量如何互相轉換", "2-2 生活中如何利用能源"]}, {"u": "三、地球的生態", "l": ["3-1 生物彼此間有什麼關係", "3-2 不同生態系中的生物有什麼不同", "3-3 如何維護生物多樣性"]}], "南一": [{"u": "一、巧妙的施力工具", "l": ["1-1 認識槓桿", "1-2 滑輪與輪軸", "1-3 傳送動力"]}, {"u": "二、地球的環境與生態", "l": ["2-1 族群與群集", "2-2 生物間的交互作用", "2-3 地球的生態系"]}, {"u": "三、我們只有一個地球", "l": ["3-1 臺灣的生態", "3-2 人類活動對環境的影響", "3-3 打造永續家園"]}]}}}</script>
+<script>
+const data = JSON.parse(document.getElementById('course-data').textContent);
+const content = document.getElementById('content');
+const searchInput = document.getElementById('search');
+const noResult = document.getElementById('noResult');
+let currentFilter = 'all';
+function escapeReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function highlight(text, q){ if(!q) return text; return text.replace(new RegExp(escapeReg(q),'gi'), m=>`<mark>${m}</mark>`); }
+function textOfUnits(units){return units.map(u=>[u.u,...u.l].join(' ')).join(' ')}
+function render(){
+  const q = searchInput.value.trim();
+  content.innerHTML = '';
+  let visibleCount = 0;
+  for(const [level, grades] of Object.entries(data)){
+    if(currentFilter !== 'all' && currentFilter !== level) continue;
+    const levelEl = document.createElement('section');
+    levelEl.className = 'level';
+    levelEl.innerHTML = `<div class="section-title"><h2>${level}</h2><span class="badge">${Object.keys(grades).join('、')}</span></div>`;
+    let levelVisible = false;
+    for(const [grade, pubs] of Object.entries(grades)){
+      const gradeText = Object.entries(pubs).map(([p,u])=>p+' '+textOfUnits(u)).join(' ');
+      if(q && !gradeText.toLowerCase().includes(q.toLowerCase())) continue;
+      levelVisible = true; visibleCount++;
+      const gradeEl = document.createElement('article');
+      gradeEl.className = 'grade';
+      gradeEl.innerHTML = `<div class="grade-head"><h3>${grade}</h3><div class="hint">三版本並列比較</div></div>`;
+      const grid = document.createElement('div'); grid.className='grid';
+      for(const [publisher, units] of Object.entries(pubs)){
+        const pubEl = document.createElement('section'); pubEl.className='publisher';
+        pubEl.innerHTML = `<h4>${publisher}</h4>` + units.map(unit=>`
+          <div class="unit">
+            <div class="unit-title"><span class="dot"></span>${highlight(unit.u,q)}</div>
+            <ul>${unit.l.map(item=>`<li>${highlight(item,q)}</li>`).join('')}</ul>
+          </div>`).join('');
+        grid.appendChild(pubEl);
+      }
+      gradeEl.appendChild(grid); levelEl.appendChild(gradeEl);
+    }
+    if(levelVisible) content.appendChild(levelEl);
+  }
+  noResult.style.display = visibleCount ? 'none' : 'block';
+}
+document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); currentFilter = btn.dataset.filter; render();
+}));
+searchInput.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
